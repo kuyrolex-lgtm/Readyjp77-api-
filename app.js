@@ -522,6 +522,15 @@ health();loadProviders();
     });
     return box;
   }
+  var chatButton=document.getElementById('btnChat');
+  var headerButtons=document.querySelector('.hbtns');
+  var profileButton=document.getElementById('btnProfil');
+  if(chatButton&&headerButtons&&profileButton){
+    chatButton.style.display='';
+    chatButton.classList.add('hround');
+    chatButton.setAttribute('aria-label','LIVE CHAT');
+    headerButtons.insertBefore(chatButton,profileButton);
+  }
   var nav=document.querySelector('.nav');
   if(nav){
     var items=nav.children;
