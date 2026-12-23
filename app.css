@@ -693,3 +693,10 @@ header{background:linear-gradient(180deg,rgba(8,21,30,.96),rgba(7,15,22,.86))!im
 .promo .pc{border-color:rgba(255,244,223,.3)!important;box-shadow:0 0 18px rgba(76,195,255,.14),0 0 14px rgba(255,244,223,.08)!important}
 
 
+
+
+/* rjp-category-fit */
+#cats{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:clamp(4px,1vw,9px)!important;width:100%!important;max-width:620px!important;margin:8px auto 12px!important;padding:9px clamp(4px,1.2vw,9px) 12px!important;overflow:hidden!important;box-sizing:border-box!important}
+#cats>.cat-card{flex:0 1 auto!important;width:100%!important;min-width:0!important;max-width:none!important;box-sizing:border-box!important;padding:6px 2px!important}
+#cats .cat-card .cat-title{white-space:normal!important;font-size:clamp(7px,2.2vw,13.5px)!important;line-height:1.05!important}
+#cats .cat-card .cat-sub{font-size:clamp(7px,1.7vw,10.5px)!important;line-height:1!important}
