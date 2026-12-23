@@ -697,7 +697,7 @@ health();loadProviders();
 ;
 (function(){/* divider-above-togel-v1 */var d=document.querySelector('.divider');var tg=document.querySelector('.tgstrip');if(!d||!tg||!tg.parentNode)return;tg.parentNode.insertBefore(d,tg)})();
 ;
-(function(){function mv(){var c=document.getElementById('cats');var h=document.querySelector('.shell .inside');if(!c||!h)return false;h.insertAdjacentElement('afterend',c);return true}if(!mv()){var n=0,t=setInterval(function(){if(mv()||++n>20)clearInterval(t)},150)}})();
+(function(){function mv(){var c=document.getElementById('cats');var h=document.querySelector('.shell .inside');if(!c||!h)return false;h.appendChild(c);return true}if(!mv()){var n=0,t=setInterval(function(){if(mv()||++n>20)clearInterval(t)},150)}})();
 
 
 
