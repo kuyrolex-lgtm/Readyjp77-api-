@@ -220,6 +220,26 @@ $("search").oninput=renderGames;
   var content=document.createElement('div');content.className='catalog-content';
   content.appendChild($('status'));content.appendChild($('games'));
   catalogLayout.appendChild(sidebar);catalogLayout.appendChild(content);catalog.appendChild(catalogLayout);
+  var bottomPanels=document.createElement('div');bottomPanels.className='catalog-bottom-panels';
+  var winners=document.createElement('section');winners.className='winner-payouts';winners.setAttribute('aria-label','Pengeluaran pemenang gacor');
+  var winnersHead=document.createElement('div');winnersHead.className='winner-payouts-head';
+  var winnersTitle=document.createElement('h2');winnersTitle.textContent='PENGELUARAN PEMENANG GACOR';
+  var winnersTag=document.createElement('span');winnersTag.className='winner-payouts-tag';winnersTag.textContent='RIWAYAT';
+  winnersHead.appendChild(winnersTitle);winnersHead.appendChild(winnersTag);
+  var winnersEmpty=document.createElement('p');winnersEmpty.className='winner-payouts-empty';winnersEmpty.textContent='Data pengeluaran pemenang belum tersedia.';
+  winners.appendChild(winnersHead);winners.appendChild(winnersEmpty);
+  var jackpot=document.createElement('section');jackpot.className='progressive-jackpot';jackpot.setAttribute('aria-label','Jackpot progresif');
+  var jackpotTop=document.createElement('div');jackpotTop.className='progressive-jackpot-top';
+  var jackpotCopy=document.createElement('div');
+  var jackpotEyebrow=document.createElement('span');jackpotEyebrow.className='progressive-jackpot-eyebrow';jackpotEyebrow.textContent='JACKPOT POOL';
+  var jackpotTitle=document.createElement('h2');jackpotTitle.textContent='JACKPOT PROGRESIF';
+  jackpotCopy.appendChild(jackpotEyebrow);jackpotCopy.appendChild(jackpotTitle);
+  var jackpotBadge=document.createElement('span');jackpotBadge.className='progressive-jackpot-badge';jackpotBadge.textContent='MENUNGGU DATA LIVE';
+  jackpotTop.appendChild(jackpotCopy);jackpotTop.appendChild(jackpotBadge);
+  var jackpotAmount=document.createElement('strong');jackpotAmount.className='progressive-jackpot-amount';jackpotAmount.textContent='—';
+  var jackpotNote=document.createElement('p');jackpotNote.className='progressive-jackpot-note';jackpotNote.textContent='Nilai jackpot akan tampil setelah data live tersedia.';
+  jackpot.appendChild(jackpotTop);jackpot.appendChild(jackpotAmount);jackpot.appendChild(jackpotNote);
+  bottomPanels.appendChild(winners);bottomPanels.appendChild(jackpot);catalog.appendChild(bottomPanels);
   searchWrap.parentNode.insertBefore(catalog,searchWrap);catalog.insertBefore(searchWrap,catalogLayout);updateCatalogMode();
 
   function hero(icon,title,copy,badge){

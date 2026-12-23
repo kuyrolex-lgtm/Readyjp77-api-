@@ -732,6 +732,23 @@ header{background:linear-gradient(180deg,rgba(8,21,30,.96),rgba(7,15,22,.86))!im
 @media(max-width:600px){.game-catalog{margin:14px 0 24px}.catalog-layout{grid-template-columns:minmax(58px,66px) minmax(0,1fr);gap:8px}.catalog-shortcut,.game-catalog .catalog-sidebar #providers .pcard{min-height:64px!important;height:64px!important;border-radius:13px!important}.game-catalog .catalog-sidebar #providers .pcard .ic{width:28px!important;height:24px!important}.game-catalog .catalog-sidebar #providers .pcard .nm{font-size:8px!important}.game-catalog #games{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.catalog-game-name{min-height:29px;padding:5px 5px 6px;font-size:9px}}
 @media(min-width:900px){.game-catalog #games{grid-template-columns:repeat(5,minmax(0,1fr))}}
 
+.catalog-bottom-panels{display:grid;gap:12px;margin:18px 0 28px}
+.winner-payouts,.progressive-jackpot{position:relative;overflow:hidden;border:1px solid rgba(125,155,255,.25);border-radius:18px;background:linear-gradient(145deg,rgba(18,30,53,.96),rgba(7,12,24,.98));box-shadow:0 12px 28px rgba(0,0,0,.22),inset 0 1px 0 rgba(225,232,255,.06)}
+.winner-payouts{padding:15px}
+.winner-payouts-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.winner-payouts h2,.progressive-jackpot h2{margin:0;color:#e8edff;font-size:12px;font-weight:900;letter-spacing:.07em}
+.winner-payouts-tag{padding:4px 8px;border:1px solid rgba(125,155,255,.24);border-radius:999px;color:#aebfff;font-size:8px;font-weight:800;letter-spacing:.12em}
+.winner-payouts-empty{margin:12px 0 0;padding:13px;border:1px dashed rgba(125,155,255,.2);border-radius:12px;color:#aeb8d0;font-size:11px;line-height:1.5;text-align:center}
+.progressive-jackpot{padding:18px;background:radial-gradient(ellipse at 92% 8%,rgba(106,115,255,.2),transparent 40%),linear-gradient(140deg,#172748,#0a1225 58%,#11112b);border-color:rgba(151,168,255,.38);box-shadow:0 14px 32px rgba(0,0,0,.28),0 0 24px rgba(93,112,255,.12),inset 0 1px 0 rgba(238,242,255,.10)}
+.progressive-jackpot::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(180deg,#b9ccff,#7386ff,#b9a5ff)}
+.progressive-jackpot-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.progressive-jackpot-eyebrow{display:block;margin-bottom:5px;color:#aebfff;font-size:8px;font-weight:850;letter-spacing:.18em}
+.progressive-jackpot-badge{flex:0 0 auto;padding:5px 8px;border:1px solid rgba(151,168,255,.25);border-radius:999px;background:rgba(8,13,28,.48);color:#c3caff;font-size:7px;font-weight:850;letter-spacing:.08em}
+.progressive-jackpot-amount{display:block;margin:16px 0 5px;color:#f2f4ff;font-size:clamp(28px,7vw,38px);font-weight:950;letter-spacing:.04em;text-shadow:0 0 20px rgba(145,157,255,.28)}
+.progressive-jackpot-note{margin:0;color:#aeb8d0;font-size:10px;line-height:1.5}
+@media(min-width:760px){.catalog-bottom-panels{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}.progressive-jackpot{grid-column:1/-1}}
+@media(max-width:600px){.catalog-bottom-panels{gap:9px;margin:14px 0 24px}.winner-payouts{padding:13px}.progressive-jackpot{padding:16px}}
+
 /* Luxury dark-gold presentation */
 :root{
   --lux-gold:#d6b76b;
