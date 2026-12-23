@@ -748,6 +748,15 @@ header{background:linear-gradient(180deg,rgba(8,21,30,.96),rgba(7,15,22,.86))!im
 .progressive-jackpot-note{margin:0;color:#aeb8d0;font-size:10px;line-height:1.5}
 @media(min-width:760px){.catalog-bottom-panels{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}.progressive-jackpot{grid-column:1/-1}}
 @media(max-width:600px){.catalog-bottom-panels{gap:9px;margin:14px 0 24px}.winner-payouts{padding:13px}.progressive-jackpot{padding:16px}}
+.site-information{margin:18px 0 0;padding:16px;border:1px solid rgba(125,155,255,.2);border-radius:16px;background:linear-gradient(155deg,rgba(16,28,49,.92),rgba(7,12,23,.96));color:#b4c2dd}
+.site-information h2{margin:18px 0 8px;color:#dfe8ff;font-size:14px;font-weight:850;line-height:1.4}
+.site-information h2:first-child{margin-top:0}
+.site-information p{margin:0 0 10px;font-size:11px;line-height:1.7}
+.site-information p:last-child{margin-bottom:0}
+.site-footer{margin:12px 0 32px;padding:14px 4px 8px;border-top:1px solid rgba(125,155,255,.18);color:#9eaccb}
+.site-footer h2{margin:0 0 8px;color:#b9c9ff;font-size:10px;font-weight:900;letter-spacing:.16em}
+.site-footer p{margin:0;font-size:10px;line-height:1.6}
+@media(max-width:600px){.site-information{padding:13px}.site-information h2{font-size:13px}.site-information p{font-size:10px}}
 
 /* Luxury dark-gold presentation */
 :root{

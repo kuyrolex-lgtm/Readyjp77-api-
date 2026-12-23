@@ -240,6 +240,19 @@ $("search").oninput=renderGames;
   var jackpotNote=document.createElement('p');jackpotNote.className='progressive-jackpot-note';jackpotNote.textContent='Nilai jackpot akan tampil setelah data live tersedia.';
   jackpot.appendChild(jackpotTop);jackpot.appendChild(jackpotAmount);jackpot.appendChild(jackpotNote);
   bottomPanels.appendChild(winners);bottomPanels.appendChild(jackpot);catalog.appendChild(bottomPanels);
+  var information=document.createElement('section');information.className='site-information';information.setAttribute('aria-label','Informasi READYJP77');
+  var gamesHeading=document.createElement('h2');gamesHeading.textContent='Mengenal Beragam Permainan Online di READYJP77';
+  var gamesCopy1=document.createElement('p');gamesCopy1.textContent='Selain kategori togel, READYJP77 juga dapat memperkenalkan sejumlah jenis permainan online, seperti sportsbook, slot digital, dan permainan casino. Setiap kategori mempunyai mekanisme dan aturan yang berbeda. Informasi mengenai cara kerja permainan, ketentuan penggunaan, dan persyaratan layanan perlu dibaca dengan saksama sebelum menggunakan suatu platform.';
+  var gamesCopy2=document.createElement('p');gamesCopy2.textContent='Pada kategori sportsbook, misalnya, pengguna dapat mempelajari informasi pertandingan dan jenis olahraga yang tersedia. Sementara itu, permainan slot digital menggunakan mekanisme permainan berbasis sistem perangkat lunak, sedangkan permainan casino memiliki aturan tersendiri sesuai dengan jenis permainannya. Hasil permainan berbasis peluang tidak dapat dipastikan sebelumnya.';
+  var serviceHeading=document.createElement('h2');serviceHeading.textContent='Informasi Layanan dan Bantuan Pelanggan READYJP77';
+  var serviceCopy1=document.createElement('p');serviceCopy1.textContent='Informasi layanan pelanggan merupakan salah satu aspek yang perlu diperiksa ketika menilai sebuah platform online. Pengguna sebaiknya memastikan bahwa saluran bantuan yang tersedia benar-benar dikelola oleh operator terkait serta memiliki penjelasan mengenai prosedur penanganan keluhan dan perlindungan data.';
+  var serviceCopy2=document.createElement('p');serviceCopy2.textContent='Sebelum menggunakan suatu layanan, bacalah ketentuan yang berlaku secara menyeluruh. Jangan menganggap klaim mengenai pembayaran, bonus, atau layanan sepanjang waktu sebagai jaminan tanpa bukti yang dapat diverifikasi. Transparansi informasi membantu pengguna memahami hak, kewajiban, serta risiko yang mungkin timbul.';
+  information.appendChild(gamesHeading);information.appendChild(gamesCopy1);information.appendChild(gamesCopy2);information.appendChild(serviceHeading);information.appendChild(serviceCopy1);information.appendChild(serviceCopy2);
+  var siteFooter=document.createElement('footer');siteFooter.className='site-footer';
+  var menuHeading=document.createElement('h2');menuHeading.textContent='MENU';
+  var copyright=document.createElement('p');copyright.textContent='© 2015 - 2026 Copyright READYJP77. All Rights Reserved.';
+  siteFooter.appendChild(menuHeading);siteFooter.appendChild(copyright);
+  catalog.appendChild(information);catalog.appendChild(siteFooter);
   searchWrap.parentNode.insertBefore(catalog,searchWrap);catalog.insertBefore(searchWrap,catalogLayout);updateCatalogMode();
 
   function hero(icon,title,copy,badge){
