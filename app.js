@@ -642,10 +642,10 @@ health();loadProviders();
   setInterval(function(){
     var b=$('cats');if(!b)return;
     if(b.scrollWidth<=b.clientWidth+2)return;
-    b.scrollLeft+=dir*0.8;
+    b.scrollLeft+=dir*0.25;
     if(b.scrollLeft+b.clientWidth>=b.scrollWidth-1)dir=-1;
     if(b.scrollLeft<=0)dir=1;
-  },30);
+  },50);
 })();
 
 ;
