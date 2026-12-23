@@ -64,7 +64,9 @@ window.openRtp=function(){location.href='/admin/rtp';return;openPage("RTP HOT",'
 ;
 
 var $=function(i){return document.getElementById(i)};
-var state={providers:[],games:[],active:""};
+var state={providers:[],games:[],active:"",catalogByProvider:{}};
+var catalogMode="hot";
+var favoriteStorageKey="rjp_favorite_games";
 window.state=state;
 function setStatus(m,e){var el=$("status");el.textContent=m||"";el.className=e?"err":""}
 function randomUser(){return "player"+Math.floor(1000+Math.random()*9000)}
@@ -76,7 +78,7 @@ async function health(){try{var d=await api("/api/health");$("health").textConte
 async function loadProviders(){setStatus("Memuat provider...");
   try{var d=await api("/api/nexus/providers");state.providers=d.providers||[];renderProviders();
     if(!state.providers.length){setStatus("Tidak ada provider aktif dari NexusGGR.",true);return}
-    setStatus("");selectProvider(state.providers[0].code)}
+    setStatus("");selectProvider(state.providers[0].code,"hot")}
   catch(e){setStatus("Gagal memuat provider: "+e.message,true);var _pb=$("providers");if(_pb)_pb.style.display="none"}}
 function renderProviders(){var box=$('providers');box.innerHTML='';
   var LOGOS={PGSOFT:'/pg-soft.svg',JILI:'/jili.svg'};
@@ -91,31 +93,40 @@ function renderProviders(){var box=$('providers');box.innerHTML='';
     var nm=document.createElement('div');nm.className='nm';nm.textContent=p.name||p.code;
     var st=document.createElement('div');st.className='st';st.textContent=p.code===state.active?'AKTIF':'SIAP';
     el.appendChild(ic);el.appendChild(nm);el.appendChild(st);
-    el.onclick=function(){selectProvider(p.code)};box.appendChild(el)});box.style.display=state.providers.length?'flex':'none'}
-function selectProvider(c){state.active=c;renderProviders();loadGames(c)}
+    el.onclick=function(){selectProvider(p.code,"hot")};box.appendChild(el)});box.style.display=state.providers.length?'flex':'none'}
+function selectProvider(c,mode){state.active=c;catalogMode=mode||c;renderProviders();updateCatalogMode();loadGames(c)}
 async function loadGames(c){setStatus("Memuat game...");
-  try{var d=await api("/api/nexus/games?provider_code="+encodeURIComponent(c));state.games=d.games||[];renderGames();setStatus("")}
+  try{var d=await api("/api/nexus/games?provider_code="+encodeURIComponent(c));state.games=d.games||[];state.games.forEach(function(g){if(!g.provider_code)g.provider_code=c});state.catalogByProvider[c]=state.games.slice();renderGames();setStatus("")}
   catch(e){$("games").innerHTML="";setStatus("Gagal memuat game: "+e.message,true)}}
-function renderGames(){var box=$("games");var q=($("search").value||"").toLowerCase().trim();
-  var list=state.games.filter(function(g){if(!q)return true;
+function favoriteGames(){try{var value=JSON.parse(localStorage.getItem(favoriteStorageKey)||"[]");return Array.isArray(value)?value:[]}catch(e){return []}}
+function gameFavoriteKey(g){return String(g.provider_code||state.active||"")+":"+String(g.code||g.name||"")}
+function updateCatalogMode(){var buttons=document.querySelectorAll(".catalog-shortcut");for(var i=0;i<buttons.length;i++){var active=buttons[i].getAttribute("data-mode")===catalogMode;buttons[i].classList.toggle("active",active);buttons[i].setAttribute("aria-pressed",active?"true":"false")}}
+function allCatalogGames(){var all=[];Object.keys(state.catalogByProvider).forEach(function(code){all=all.concat(state.catalogByProvider[code])});return all}
+function favoriteCatalogGames(){var cached=allCatalogGames(),all=[],items=favoriteGames();items.forEach(function(item){var key=typeof item==="string"?item:item&&item.key;var game=cached.find(function(g){return gameFavoriteKey(g)===key})||(item&&item.game);if(game)all.push(game)});return all}
+function renderGames(){var box=$("games");var q=($("search").value||"").toLowerCase().trim();var source=catalogMode==="favorites"?favoriteCatalogGames():state.games;
+  var list=source.filter(function(g){if(!q)return true;
     return (g.name||"").toLowerCase().indexOf(q)>=0||(g.code||"").toLowerCase().indexOf(q)>=0});
   var PRI=["mahjong ways 2","mahjong ways","mahjong","wild bounty","wild ape","gates of olympus","sweet bonanza","starlight princess","sugar rush"];
   function rank(g){var n=(g.name||"").toLowerCase();for(var k=0;k<PRI.length;k++){if(n.indexOf(PRI[k])>=0)return k}return 999}
   list=list.map(function(g,ix){return{g:g,ix:ix}}).sort(function(a,b){var ra=rank(a.g),rb=rank(b.g);if(ra!==rb)return ra-rb;return a.ix-b.ix}).map(function(x){return x.g});
   box.innerHTML="";
   if(!list.length){var em=document.createElement("div");em.className="empty";
-    em.textContent=q?"Tidak ada game yang cocok.":"Belum ada game untuk provider ini.";box.appendChild(em);return}
-  list.forEach(function(g){var el=document.createElement("div");el.className="card";
-    var th=document.createElement("div");th.className="thumb";
+    em.textContent=q?"Tidak ada game yang cocok.":catalogMode==="favorites"?"Belum ada permainan favorit.":"Belum ada game untuk provider ini.";box.appendChild(em);return}
+  list.forEach(function(g){var el=document.createElement("article");el.className="catalog-game-card";
+    var play=document.createElement("button");play.type="button";play.className="catalog-game-launch";play.setAttribute("aria-label","Buka "+(g.name||g.code));
+    var th=document.createElement("div");th.className="catalog-game-poster";
     var img=g.banner||g.image||g.img||g.icon||g.cover;
     if(img){var im=document.createElement("img");im.src=img;im.alt=g.name||g.code;im.loading="lazy";
-      im.onerror=function(){th.removeChild(im);var i2=document.createElement("div");i2.className="ini";i2.textContent=initials(g.name||g.code);th.appendChild(i2)};
+      im.onerror=function(){if(this.parentNode)this.parentNode.removeChild(this);var i2=document.createElement("div");i2.className="catalog-game-initials";i2.textContent=initials(g.name||g.code);th.appendChild(i2)};
       th.appendChild(im)}
-    else{var i3=document.createElement("div");i3.className="ini";i3.textContent=initials(g.name||g.code);th.appendChild(i3)}
-    var meta=document.createElement("div");meta.className="meta";
-    var n=document.createElement("div");n.className="n";n.textContent=g.name||g.code;
-    meta.appendChild(n);el.appendChild(th);el.appendChild(meta);
-    el.onclick=function(){launch(g)};box.appendChild(el)})}
+    else{var i3=document.createElement("div");i3.className="catalog-game-initials";i3.textContent=initials(g.name||g.code);th.appendChild(i3)}
+    play.appendChild(th);play.onclick=function(){launch(g)};
+    var favorite=document.createElement("button");favorite.type="button";favorite.className="catalog-favorite";favorite.setAttribute("aria-label","Tambahkan ke favorit");
+    var key=gameFavoriteKey(g);var items=favoriteGames();var saved=items.some(function(item){return item===key||(item&&item.key===key)});favorite.textContent=saved?"★":"☆";
+    favorite.classList.toggle("saved",saved);favorite.setAttribute("aria-pressed",saved?"true":"false");if(saved)favorite.setAttribute("aria-label","Hapus dari favorit");
+    favorite.onclick=function(){var items=favoriteGames(),idx=items.findIndex(function(item){return item===key||(item&&item.key===key)});if(idx>=0)items.splice(idx,1);else items.push({key:key,game:g});localStorage.setItem(favoriteStorageKey,JSON.stringify(items));renderGames()};
+    var label=document.createElement("div");label.className="catalog-game-name";label.textContent=g.name||g.code;
+    el.appendChild(play);el.appendChild(favorite);el.appendChild(label);box.appendChild(el)})}
 async function launch(g){var user=window.__user||randomUser();
   setStatus("Meluncurkan "+(g.name||g.code)+"...");var win=window.open("","_blank");
   try{var d=await api("/api/nexus/launch",{method:"POST",headers:{"content-type":"application/json"},
@@ -189,8 +200,26 @@ $("search").oninput=renderGames;
     button.onclick=function(){openFeaturePage(item.key)};
     actions.appendChild(button);
   });
-  search.closest('.search').insertAdjacentElement('afterend',jackpot);
-  jackpot.insertAdjacentElement('afterend',actions);
+  var searchWrap=search.closest('.search');
+  search.placeholder='Silakan masukkan kata kunci pencarian';
+  searchWrap.insertAdjacentElement('afterend',jackpot);
+  var catalog=document.createElement('section');catalog.className='game-catalog';catalog.setAttribute('aria-label','Semua Permainan');
+  var catalogHeading=document.createElement('h2');catalogHeading.className='catalog-heading';catalogHeading.textContent='Semua Permainan';
+  var catalogLayout=document.createElement('div');catalogLayout.className='catalog-layout';
+  var sidebar=document.createElement('aside');sidebar.className='catalog-sidebar';sidebar.setAttribute('aria-label','Kategori permainan');
+  var shortcuts=document.createElement('div');shortcuts.className='catalog-shortcuts';
+  [['hot','♨','Hot'],['favorites','☆','Favorit']].forEach(function(item){
+    var button=document.createElement('button');button.type='button';button.className='catalog-shortcut';button.setAttribute('data-mode',item[0]);button.setAttribute('aria-pressed','false');
+    var icon=document.createElement('span');icon.className='catalog-shortcut-icon';icon.textContent=item[1];
+    var label=document.createElement('span');label.textContent=item[2];
+    button.appendChild(icon);button.appendChild(label);button.onclick=function(){catalogMode=item[0];updateCatalogMode();renderGames()};shortcuts.appendChild(button)
+  });
+  sidebar.appendChild(shortcuts);
+  var providers=$('providers');providers.classList.add('catalog-provider-list');sidebar.appendChild(providers);
+  var content=document.createElement('div');content.className='catalog-content';
+  content.appendChild($('status'));content.appendChild($('games'));
+  catalogLayout.appendChild(sidebar);catalogLayout.appendChild(content);catalog.appendChild(catalogHeading);catalog.appendChild(searchWrap);catalog.appendChild(catalogLayout);
+  jackpot.insertAdjacentElement('afterend',catalog);updateCatalogMode();
 
   function hero(icon,title,copy,badge){
     var box=document.createElement('section');box.className='feature-page-hero';
@@ -697,7 +726,7 @@ health();loadProviders();
 ;
 (function(){/* divider-above-togel-v1 */var d=document.querySelector('.divider');var tg=document.querySelector('.tgstrip');if(!d||!tg||!tg.parentNode)return;tg.parentNode.insertBefore(d,tg)})();
 ;
-(function(){function mv(){var c=document.getElementById('cats');var s=document.querySelector('.shell');var q=document.querySelector('.search');if(!c||!s||!q||!q.parentNode)return false;q.parentNode.insertBefore(c,q);return true}if(!mv()){var n=0,t=setInterval(function(){if(mv()||++n>20)clearInterval(t)},150)}})();
+(function(){function mv(){var c=document.getElementById('cats');var s=document.querySelector('.shell');if(!c||!s||!s.parentNode)return false;s.parentNode.insertBefore(c,s.nextSibling);return true}if(!mv()){var n=0,t=setInterval(function(){if(mv()||++n>20)clearInterval(t)},150)}})();
 
 
 
