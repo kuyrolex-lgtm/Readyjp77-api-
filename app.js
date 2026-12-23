@@ -67,6 +67,13 @@ var $=function(i){return document.getElementById(i)};
 var state={providers:[],games:[],active:"",catalogByProvider:{}};
 var catalogMode="hot";
 var favoriteStorageKey="rjp_favorite_games";
+var providerNames={
+  PGSOFT:"SPORTSBOOK",
+  PRAGMATIC:"CASINO",
+  JILI:"TOGEL",
+  HABANERO:"BUKTI WITHDRAW"
+};
+function providerName(p){var code=String(p&&p.code||"").toUpperCase();return providerNames[code]||p&&p.name||code}
 window.state=state;
 function setStatus(m,e){var el=$("status");el.textContent=m||"";el.className=e?"err":""}
 function randomUser(){return "player"+Math.floor(1000+Math.random()*9000)}
@@ -87,10 +94,10 @@ function renderProviders(){var box=$('providers');box.innerHTML='';
     var ic=document.createElement('div');ic.className='ic';
     var code=String(p.code||'').toUpperCase();
     var lsrc=String(p.logo||p.icon||p.image||p.img||p.banner||LOGOS[code]||'');
-    if(lsrc){var im=document.createElement('img');im.loading='lazy';im.decoding='async';im.alt=p.name||p.code||'';im.src=lsrc;
-      im.onerror=function(){if(this.parentNode){this.parentNode.textContent=initials(p.name||p.code)}};ic.appendChild(im)}
-    else{ic.textContent=initials(p.name||p.code)}
-    var nm=document.createElement('div');nm.className='nm';nm.textContent=p.name||p.code;
+    if(lsrc){var im=document.createElement('img');im.loading='lazy';im.decoding='async';im.alt=providerName(p);im.src=lsrc;
+      im.onerror=function(){if(this.parentNode){this.parentNode.textContent=initials(providerName(p))}};ic.appendChild(im)}
+    else{ic.textContent=initials(providerName(p))}
+    var nm=document.createElement('div');nm.className='nm';nm.textContent=providerName(p);
     var st=document.createElement('div');st.className='st';st.textContent=p.code===state.active?'AKTIF':'SIAP';
     el.appendChild(ic);el.appendChild(nm);el.appendChild(st);
     el.onclick=function(){selectProvider(p.code,"hot")};box.appendChild(el)});box.style.display=state.providers.length?'flex':'none'}
@@ -381,10 +388,10 @@ health();loadProviders();
     var box=el('div','prov');box.style.cssText='display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:0 2px';
     list.forEach(function(p){
       var c=el('div','pcard');c.style.minWidth='0';c.style.width='100%';
-      var _ic=el('div','ic');_ic.style.cssText='width:66px;height:36px;margin:0 auto 10px;border:0;background:transparent;padding:0;overflow:hidden';var _lg={'PGSOFT':'/pg-soft.svg','JILI':'/jili.svg'};var _u=p.logo||p.icon||p.image||_lg[String(p.code||'').toUpperCase()];if(_u){var _im=document.createElement('img');_im.src=_u;_im.alt=p.name||p.code||'';_im.style.cssText='width:100%;height:100%;object-fit:contain;display:block';_ic.appendChild(_im)}else{_ic.textContent=window.initials?initials(p.name||p.code):'?'}c.appendChild(_ic);
-      c.appendChild(el('div','nm',p.name||p.code));
+      var _ic=el('div','ic');_ic.style.cssText='width:66px;height:36px;margin:0 auto 10px;border:0;background:transparent;padding:0;overflow:hidden';var _lg={'PGSOFT':'/pg-soft.svg','JILI':'/jili.svg'};var _u=p.logo||p.icon||p.image||_lg[String(p.code||'').toUpperCase()];if(_u){var _im=document.createElement('img');_im.src=_u;_im.alt=providerName(p);_im.style.cssText='width:100%;height:100%;object-fit:contain;display:block';_ic.appendChild(_im)}else{_ic.textContent=window.initials?initials(providerName(p)):initials(providerName(p))}c.appendChild(_ic);
+      c.appendChild(el('div','nm',providerName(p)));
       c.appendChild(el('div','st','SIAP'));
-      c.onclick=function(){window.openProviderGames(p.code,p.name||p.code,code,title)};
+      c.onclick=function(){window.openProviderGames(p.code,providerName(p),code,title)};
       box.appendChild(c);
     });
     body.appendChild(box);
@@ -570,8 +577,8 @@ health();loadProviders();
     var box=el('div','prov');box.style.cssText='display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:0 2px';
     list.forEach(function(p){
       var c=el('div','pcard');c.style.minWidth='0';c.style.width='100%';
-      var _ic=el('div','ic');_ic.style.cssText='width:66px;height:36px;margin:0 auto 10px;border:0;background:transparent;padding:0;overflow:hidden';var _lg={'PGSOFT':'/pg-soft.svg','JILI':'/jili.svg'};var _u=_lg[String(p.code||'').toUpperCase()];if(_u){var _im=document.createElement('img');_im.src=_u;_im.alt=p.name||p.code||'';_im.style.cssText='width:100%;height:100%;object-fit:contain;display:block';_ic.appendChild(_im)}else{_ic.textContent=window.initials?initials(p.name||p.code):'?'}c.appendChild(_ic);
-      c.appendChild(el('div','nm',p.name||p.code));
+      var _ic=el('div','ic');_ic.style.cssText='width:66px;height:36px;margin:0 auto 10px;border:0;background:transparent;padding:0;overflow:hidden';var _lg={'PGSOFT':'/pg-soft.svg','JILI':'/jili.svg'};var _u=_lg[String(p.code||'').toUpperCase()];if(_u){var _im=document.createElement('img');_im.src=_u;_im.alt=providerName(p);_im.style.cssText='width:100%;height:100%;object-fit:contain;display:block';_ic.appendChild(_im)}else{_ic.textContent=window.initials?initials(providerName(p)):initials(providerName(p))}c.appendChild(_ic);
+      c.appendChild(el('div','nm',providerName(p)));
       c.appendChild(el('div','st','SIAP'));
       c.onclick=function(){window.openProviderGames(p.code,p.name||p.code,code,title)};
       box.appendChild(c);
