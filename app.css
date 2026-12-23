@@ -702,7 +702,6 @@ header{background:linear-gradient(180deg,rgba(8,21,30,.96),rgba(7,15,22,.86))!im
 #cats .cat-card .cat-sub{font-size:clamp(7px,1.7vw,10.5px)!important;line-height:1!important}
 
 .game-catalog{margin:18px 0 30px;padding:0}
-.catalog-heading{margin:0 0 14px;color:#edf2ff;font-size:clamp(17px,2vw,21px);font-weight:900;letter-spacing:.03em;text-align:center}
 .catalog-layout{display:grid;grid-template-columns:minmax(74px,112px) minmax(0,1fr);gap:12px;align-items:start}
 .game-catalog>.search{margin:0 0 12px!important;padding:10px 15px!important}
 .game-catalog>.search svg{width:21px;height:21px}

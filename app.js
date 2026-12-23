@@ -198,8 +198,7 @@ $("search").oninput=renderGames;
   });
   var searchWrap=search.closest('.search');
   search.placeholder='Silakan masukkan kata kunci pencarian';
-  var catalog=document.createElement('section');catalog.className='game-catalog';catalog.setAttribute('aria-label','Semua Permainan');
-  var catalogHeading=document.createElement('h2');catalogHeading.className='catalog-heading';catalogHeading.textContent='Semua Permainan';
+  var catalog=document.createElement('section');catalog.className='game-catalog';catalog.setAttribute('aria-label','Katalog permainan');
   var catalogLayout=document.createElement('div');catalogLayout.className='catalog-layout';
   var sidebar=document.createElement('aside');sidebar.className='catalog-sidebar';sidebar.setAttribute('aria-label','Kategori permainan');
   var shortcuts=document.createElement('div');shortcuts.className='catalog-shortcuts';
@@ -213,7 +212,7 @@ $("search").oninput=renderGames;
   var providers=$('providers');providers.classList.add('catalog-provider-list');sidebar.appendChild(providers);
   var content=document.createElement('div');content.className='catalog-content';
   content.appendChild($('status'));content.appendChild($('games'));
-  catalogLayout.appendChild(sidebar);catalogLayout.appendChild(content);catalog.appendChild(catalogHeading);catalog.appendChild(catalogLayout);
+  catalogLayout.appendChild(sidebar);catalogLayout.appendChild(content);catalog.appendChild(catalogLayout);
   searchWrap.parentNode.insertBefore(catalog,searchWrap);catalog.insertBefore(searchWrap,catalogLayout);updateCatalogMode();
 
   function hero(icon,title,copy,badge){
