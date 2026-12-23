@@ -164,10 +164,6 @@ $("search").oninput=renderGames;
 (function(){
   var search=$('search');
   if(!search)return;
-  var jackpot=document.createElement('section');
-  jackpot.className='jackpot-panel';
-  jackpot.setAttribute('aria-label','Jackpot progresif');
-  jackpot.innerHTML='<div class="jackpot-head"><div><span class="jackpot-kicker">READYJP77 JACKPOT CLUB</span><h2>JACKPOT PROGRESIF</h2></div><span class="jackpot-badge"><i></i> PREVIEW</span></div><div class="jackpot-total"><span>GRAND JACKPOT</span><strong>Rp 128.450.700</strong><small>Nominal contoh — bukan data live</small></div><div class="jackpot-levels"><div><span>MAJOR</span><b>Rp 28.750.000</b></div><div><span>MINOR</span><b>Rp 4.250.000</b></div></div>';
   var actions=document.createElement('nav');
   actions.id='featureActions';
   actions.className='feature-actions';
@@ -202,7 +198,6 @@ $("search").oninput=renderGames;
   });
   var searchWrap=search.closest('.search');
   search.placeholder='Silakan masukkan kata kunci pencarian';
-  searchWrap.insertAdjacentElement('afterend',jackpot);
   var catalog=document.createElement('section');catalog.className='game-catalog';catalog.setAttribute('aria-label','Semua Permainan');
   var catalogHeading=document.createElement('h2');catalogHeading.className='catalog-heading';catalogHeading.textContent='Semua Permainan';
   var catalogLayout=document.createElement('div');catalogLayout.className='catalog-layout';
@@ -218,8 +213,8 @@ $("search").oninput=renderGames;
   var providers=$('providers');providers.classList.add('catalog-provider-list');sidebar.appendChild(providers);
   var content=document.createElement('div');content.className='catalog-content';
   content.appendChild($('status'));content.appendChild($('games'));
-  catalogLayout.appendChild(sidebar);catalogLayout.appendChild(content);catalog.appendChild(catalogHeading);catalog.appendChild(searchWrap);catalog.appendChild(catalogLayout);
-  jackpot.insertAdjacentElement('afterend',catalog);updateCatalogMode();
+  catalogLayout.appendChild(sidebar);catalogLayout.appendChild(content);catalog.appendChild(catalogHeading);catalog.appendChild(catalogLayout);
+  searchWrap.parentNode.insertBefore(catalog,searchWrap);catalog.insertBefore(searchWrap,catalogLayout);updateCatalogMode();
 
   function hero(icon,title,copy,badge){
     var box=document.createElement('section');box.className='feature-page-hero';
