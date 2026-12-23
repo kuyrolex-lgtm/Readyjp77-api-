@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" role="img" aria-labelledby="title desc">
+  <title id="title">Banner malam READYJP77</title>
+  <desc id="desc">Pemandangan ilustratif malam biru dengan garis cakrawala, cahaya cyan, dan bintang.</desc>
+  <defs>
+    <linearGradient id="sky" x2="1" y2="1">
+      <stop stop-color="#142d54"/>
+      <stop offset=".52" stop-color="#101c3a"/>
+      <stop offset="1" stop-color="#07111f"/>
+    </linearGradient>
+    <linearGradient id="glow" x2="0" y2="1">
+      <stop stop-color="#71d5ed" stop-opacity=".68"/>
+      <stop offset="1" stop-color="#71d5ed" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ridge" x2="0" y2="1">
+      <stop stop-color="#1b4770"/>
+      <stop offset="1" stop-color="#091727"/>
+    </linearGradient>
+    <radialGradient id="moon">
+      <stop stop-color="#effaff"/>
+      <stop offset=".55" stop-color="#9bdff1" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#68cde8" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="30"/></filter>
+  </defs>
+  <rect width="1600" height="600" fill="url(#sky)"/>
+  <ellipse cx="1135" cy="214" rx="300" ry="180" fill="url(#glow)" filter="url(#blur)"/>
+  <circle cx="1190" cy="182" r="115" fill="url(#moon)"/>
+  <g fill="#e1f7ff" opacity=".8">
+    <circle cx="140" cy="115" r="2"/><circle cx="278" cy="203" r="2"/>
+    <circle cx="440" cy="96" r="1.8"/><circle cx="604" cy="156" r="2"/>
+    <circle cx="780" cy="83" r="1.5"/><circle cx="930" cy="131" r="2"/>
+    <circle cx="1330" cy="82" r="2"/><circle cx="1490" cy="169" r="1.8"/>
+    <circle cx="350" cy="298" r="1.5"/><circle cx="1020" cy="302" r="1.8"/>
+  </g>
+  <style>
+    .dragon-flight{transform-box:view-box;transform-origin:0 0;animation:dragonFlight 18s linear infinite}
+    .dragon-wing{transform-box:fill-box;transform-origin:50% 70%;animation:dragonWing 1.5s ease-in-out infinite alternate}
+    .lightning{opacity:0;filter:url(#electricGlow);animation:lightningFlash 6.4s steps(1,end) infinite}
+    @keyframes dragonFlight{0%{transform:translate(700px,70px) scale(.72) rotate(-5deg)}48%{transform:translate(1120px,22px) scale(.9) rotate(1deg)}100%{transform:translate(1880px,-25px) scale(1.02) rotate(-4deg)}}
+    @keyframes dragonWing{from{transform:scaleY(.75)}to{transform:scaleY(1.1)}}
+    @keyframes lightningFlash{0%,43%,46%,100%{opacity:.32}44%,45%{opacity:1}}
+    @media(prefers-reduced-motion:reduce){.dragon-flight,.dragon-wing,.lightning{animation:none}.dragon-flight{transform:translate(700px,55px) scale(.8)}.lightning{opacity:.58}}
+  </style>
+  <defs>
+    <linearGradient id="dragonScale" x2="0" y2="1">
+      <stop stop-color="#d8fbff"/>
+      <stop offset=".48" stop-color="#58c5e0"/>
+      <stop offset="1" stop-color="#177da8"/>
+    </linearGradient>
+    <filter id="dragonGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="7" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="electricGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <path d="M0 390 176 310l116 55 194-121 139 125 183-93 156 96 138-125 164 93 164-79 170 99v240H0Z" fill="url(#ridge)" opacity=".84"/>
+  <path d="M0 450 195 386l166 49 186-115 188 130 160-82 202 108 168-118 181 87 154-72v227H0Z" fill="#0b1a2a"/>
+  <path d="M0 518c216-56 377-7 553-36s351-93 525-52 357 77 522 24v146H0Z" fill="#07111d"/>
+  <path d="M0 518c216-56 377-7 553-36s351-93 525-52 357 77 522 24" fill="none" stroke="#73d9ef" stroke-opacity=".58" stroke-width="3"/>
+  <path d="M0 548c260-35 428 25 634-20s381-60 561-23 289 39 405 12" fill="none" stroke="#61b9e8" stroke-opacity=".27" stroke-width="2"/>
+  <g class="lightning" fill="none" stroke="#e9fbff" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m1170 117-26 48h20l-30 62 57-73h-24l26-37" stroke-width="7"/>
+    <path d="m1290 210-18 33h15l-22 44 43-51h-19l19-26" stroke="#78e6ff" stroke-width="5"/>
+  </g>
+  <g class="dragon-flight" filter="url(#dragonGlow)" fill="url(#dragonScale)" stroke="#c7f7ff" stroke-linecap="round" stroke-linejoin="round">
+    <g class="dragon-wing" stroke-width="4">
+      <path d="M405 274c-24-36-66-72-120-95 16 28 20 47 20 63-28-19-60-29-93-35 34 29 44 49 52 67-26-10-47-10-72-7 38 24 65 43 90 77 28-14 66-35 123-42Z"/>
+    </g>
+    <g class="dragon-wing" stroke-width="4">
+      <path d="M455 278c12-44 37-83 82-117-8 29-8 49-3 67 22-26 48-45 82-61-24 36-32 58-34 78 22-15 44-21 69-24-29 31-49 57-63 95-32-4-76-13-131-4Z"/>
+    </g>
+    <path d="M382 292c32-20 66-27 101-21 26 5 43 17 58 30-28 15-54 21-81 19-30-2-54-12-78-28Z" stroke-width="4"/>
+    <path d="M387 296c-32 17-56 34-77 60 40-12 69-22 101-42" fill="none" stroke="#83e9f4" stroke-width="10"/>
+    <path d="M528 287c26-20 52-20 73-3l-22 21 18 15-30 5-27-15Z" stroke-width="4"/>
+    <path d="m583 284 18-21 4 22m-28 1 4-25" fill="none" stroke="#d9fbff" stroke-width="4"/>
+    <circle cx="579" cy="292" r="3.5" fill="#fff5c9" stroke="none"/>
+    <path d="M524 310c-8 20-10 34-6 48m-36-39c-7 18-8 30-4 42m86-54 12 23" fill="none" stroke="#70d7ed" stroke-width="8"/>
+    <path d="M324 350 286 368l46-5" fill="none" stroke="#56c6e4" stroke-width="5"/>
+  </g>
+  <g fill="#b7e9f4" opacity=".65">
+    <circle cx="176" cy="475" r="2"/><circle cx="304" cy="492" r="1.6"/>
+    <circle cx="745" cy="482" r="2"/><circle cx="860" cy="465" r="1.6"/>
+    <circle cx="1290" cy="497" r="2"/><circle cx="1434" cy="473" r="1.7"/>
+  </g>
+</svg>
