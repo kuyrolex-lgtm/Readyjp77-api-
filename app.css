@@ -691,3 +691,9 @@ header{background:linear-gradient(180deg,rgba(8,21,30,.96),rgba(7,15,22,.86))!im
 .tgper,.tgh b,.tgt{color:#c8f4fc!important}
 .market-info{border-color:rgba(142,220,239,.34)!important;box-shadow:0 18px 42px rgba(0,0,0,.32),0 0 20px rgba(76,195,255,.12),inset 0 1px 0 rgba(255,255,255,.08)!important}
 .promo .pc{border-color:rgba(255,244,223,.3)!important;box-shadow:0 0 18px rgba(76,195,255,.14),0 0 14px rgba(255,244,223,.08)!important}
+
+
+/* rjp-category-border-removal */
+#cats{border:0!important;box-shadow:none!important;background:transparent!important}
+#cats .cat-card{border:0!important;border-top:0!important;border-right:0!important;border-bottom:0!important;border-left:0!important;outline:0!important;box-shadow:none!important}
+#cats .cat-card.active,#cats .cat-card:hover,#cats .cat-card:focus-visible{border:0!important;box-shadow:none!important;outline:0!important}
