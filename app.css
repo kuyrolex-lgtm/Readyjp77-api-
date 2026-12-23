@@ -855,3 +855,15 @@ header{background:linear-gradient(180deg,rgba(18,18,22,.98),rgba(8,9,12,.92))!im
 }
 .search input,.prov-search input,.inp{color:#f7edc9!important}
 .search input::placeholder,.prov-search input::placeholder,.inp::placeholder{color:rgba(234,215,154,.58)!important}
+
+/* Keep the outer frame geometrically centered and evenly outlined */
+.wrap{margin-left:auto!important;margin-right:auto!important}
+.shell{left:0!important;right:0!important;margin-left:auto!important;margin-right:auto!important;width:100%!important}
+.shell::before,.pcard::before,.divider{
+  left:0!important;
+  right:0!important;
+  margin-left:0!important;
+  margin-right:0!important;
+  background-position:50% 50%!important;
+  animation:none!important;
+}
